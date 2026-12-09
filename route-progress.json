@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860480142,
+  "updatedAt": 1796860719965,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -81,6 +81,10 @@
     "SYD-GUM": {
       "done": true,
       "updatedAt": 1796860479217
+    },
+    "ISL-NKC": {
+      "done": true,
+      "updatedAt": 1796860719292
     }
   }
 }
