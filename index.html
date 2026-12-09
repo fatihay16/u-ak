@@ -72,14 +72,14 @@ $('rows').innerHTML=rows.map((r,i)=>{const k=key(r),done=marked.has(k);const cel
 '<td class="airportcell"><span class="code">'+esc(r['Destination IATA'])+' · '+esc(r['Destination ICAO'])+'</span><span class="sub">'+esc(r['Destination airport'])+' · '+esc(r['Destination city'])+'</span>'+transferHTML(r)+'</td>',
 '<td>'+esc(r.Country)+'</td>',
 '<td class="seatcell">'+n(r,'Seats Y')+'</td><td class="seatcell">'+n(r,'Seats J')+'</td><td class="seatcell">'+n(r,'Seats F')+'</td>',
-'<td class="pricecell">'+money(n(r,'Ticket Y ($)'))+'</td><td class="pricecell">'+money(n(r,'Ticket J ($)'))+'</td><td class="pricecell">'+money(n(r,'Ticket F ($)'))+'</td>',
+'<td class="pricecell">'+n(r,'Ticket Y ($)')+'</td><td class="pricecell">'+n(r,'Ticket J ($)')+'</td><td class="pricecell">'+n(r,'Ticket F ($)')+'</td>',
 '<td class="center">'+esc(r['Flight time (hh:mm)'])+'</td><td class="center">'+n(r,'Average departures per day').toFixed(2)+'</td>',
 '<td class="money">'+money(n(r,'Income per flight ($)'))+'</td><td class="money"><b>'+money(n(r,'Income per day ($)'))+'</b></td>'
-];return '<tr class="'+(done?'completed':'')+'">'+cells.join('')+'</tr>'}).join('');
+];return '<tr data-route-key="'+esc(k)+'" class="'+(done?'completed':'')+'">'+cells.join('')+'</tr>'}).join('');
 $('total').textContent=data.length.toLocaleString('tr-TR');$('best').textContent=money(Math.max(0,...data.map(r=>n(r,'Income per day ($)'))));buildHeaders();}
 $('headrow').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;const k=b.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=columns.find(c=>c.key===k)?.num?-1:1;if(k==='Income per day ($)'||k==='Income per flight ($)')sortDir=-1}render();});
 ['search','origin','country','status'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 $('clear').addEventListener('click',()=>{['search','origin','country','status'].forEach(id=>$(id).value='');sortKey='Income per day ($)';sortDir=-1;render()});
-$('rows').addEventListener('change',e=>{if(e.target.matches('.routecheck')){const k=e.target.dataset.key;if(e.target.checked)marked.add(k);else marked.delete(k);try{localStorage.setItem('am4_done_routes_v1',JSON.stringify([...marked]))}catch(err){}render()}});
+$('rows').addEventListener('change',e=>{if(!e.target.matches('.routecheck'))return;const k=e.target.dataset.key;const done=e.target.checked;if(done)marked.add(k);else marked.delete(k);try{localStorage.setItem('am4_done_routes_v1',JSON.stringify([...marked]))}catch(err){}const tr=e.target.closest('tr');if(tr)tr.classList.toggle('completed',done);$('marked').textContent=marked.size.toLocaleString('tr-TR');const status=$('status').value;if((status==='done'&&!done)||(status==='todo'&&done)){if(tr)tr.remove();$('visible').textContent=$('rows').querySelectorAll('tr').length.toLocaleString('tr-TR');$('rows').querySelectorAll('tr').forEach((row,i)=>{const no=row.querySelector('.num');if(no)no.textContent=(i+1).toLocaleString('tr-TR')})}});
 fetch(CSV_URL).then(r=>{if(!r.ok)throw Error('CSV yüklenemedi: '+r.status);return r.text()}).then(t=>{data=parseCSV(t);fillSelect('origin',data.map(r=>r['Origin IATA']));fillSelect('country',data.map(r=>r.Country));render()}).catch(e=>{$('rows').innerHTML='<tr><td colspan="15">Veri yüklenemedi: '+esc(e.message)+'. Biraz sonra yenileyin.</td></tr>'});
 </script></body></html>
