@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860429947,
+  "updatedAt": 1796860433257,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -29,6 +29,10 @@
     "DXB-LUX": {
       "done": true,
       "updatedAt": 1796860428990
+    },
+    "DXB-SSG": {
+      "done": true,
+      "updatedAt": 1796860432341
     }
   }
 }
