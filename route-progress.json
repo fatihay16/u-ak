@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860474396,
+  "updatedAt": 1796860477035,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -73,6 +73,10 @@
     "DXB-ULN": {
       "done": true,
       "updatedAt": 1796860473479
+    },
+    "SYD-XCH": {
+      "done": true,
+      "updatedAt": 1796860476119
     }
   }
 }
