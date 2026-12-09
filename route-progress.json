@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860412915,
+  "updatedAt": 1796860415910,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -17,6 +17,10 @@
     "ICN-BCH": {
       "done": true,
       "updatedAt": 1796860412000
+    },
+    "DXB-TNR": {
+      "done": true,
+      "updatedAt": 1796860414987
     }
   }
 }
