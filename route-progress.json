@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860410296,
+  "updatedAt": 1796860412915,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -13,6 +13,10 @@
     "GRU-SXM": {
       "done": true,
       "updatedAt": 1796860406800
+    },
+    "ICN-BCH": {
+      "done": true,
+      "updatedAt": 1796860412000
     }
   }
 }
