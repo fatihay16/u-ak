@@ -1,5 +1,10 @@
 {
   "version": 1,
-  "updatedAt": 0,
-  "routes": {}
+  "updatedAt": 1796860402145,
+  "routes": {
+    "JFK-IOM": {
+      "done": true,
+      "updatedAt": 1796860401480
+    }
+  }
 }
