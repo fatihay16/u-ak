@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860440020,
+  "updatedAt": 1796860443113,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -41,6 +41,10 @@
     "LAD-MLA": {
       "done": true,
       "updatedAt": 1796860439092
+    },
+    "LAD-TUN": {
+      "done": true,
+      "updatedAt": 1796860442175
     }
   }
 }
