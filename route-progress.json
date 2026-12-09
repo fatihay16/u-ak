@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860448960,
+  "updatedAt": 1796860451511,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -49,6 +49,10 @@
     "ISL-ABJ": {
       "done": true,
       "updatedAt": 1796860445077
+    },
+    "JFK-SNN": {
+      "done": true,
+      "updatedAt": 1796860451257
     }
   }
 }
