@@ -2,30 +2,26 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AM4 Rota Planlayıcı</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--muted:#91a4bd;--text:#edf4ff;--blue:#173c68;--green:#123f35;--gold:#493817}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--muted:#91a4bd;--text:#edf4ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Segoe UI,Arial,sans-serif}
-header{padding:22px 26px;background:linear-gradient(120deg,#142b49,#101a2c);border-bottom:1px solid var(--line)}
-h1{margin:0 0 5px;font-size:24px}header p{margin:0;color:var(--muted)}
-main{padding:20px;max-width:1800px;margin:auto}.stats{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px;margin-bottom:16px}
-.stat,.filters{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:21px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
-.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:var(--muted)}
-input,select,button{background:#0b1627;color:var(--text);border:1px solid #344761;border-radius:8px;padding:9px 11px;font:inherit}
-input[type=search]{width:min(340px,75vw)}button{cursor:pointer}button:hover{background:#1a2d47}
-.checkhint{color:var(--muted);margin:0 0 10px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 0}
-.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.airport{background:#173c68}.seats{background:#194b42}.prices{background:#493817}.done{background:#174a37}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-height:72vh}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1420px;font-variant-numeric:tabular-nums}
-th{position:sticky;top:0;z-index:2;background:#1a2a40;color:#dce9fa;text-align:left;padding:11px 9px;font-size:12px;white-space:nowrap;border-bottom:1px solid #3a4d66}
-td{padding:9px;border-bottom:1px solid #24334a;white-space:nowrap}
+header{padding:20px 24px;background:linear-gradient(120deg,#142b49,#101a2c);border-bottom:1px solid var(--line)}h1{margin:0 0 5px;font-size:23px}header p{margin:0;color:var(--muted)}
+main{padding:16px;max-width:1900px;margin:auto}.stats{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin-bottom:12px}.stat,.filters{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:20px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:12px;color:var(--muted)}
+input,select,button{background:#0b1627;color:var(--text);border:1px solid #344761;border-radius:7px;padding:8px 10px;font:inherit}input[type=search]{width:min(300px,75vw)}button{cursor:pointer}button:hover{background:#1a2d47}
+.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.airport{background:#173c68}.seats{background:#194b42}.prices{background:#493817}.done{background:#174a37}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);max-height:75vh}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1100px;font-variant-numeric:tabular-nums;table-layout:auto}
+th{position:sticky;top:0;z-index:2;background:#1a2a40;color:#dce9fa;text-align:left;padding:9px 7px;font-size:11px;white-space:normal;border-bottom:1px solid #3a4d66}
+th button{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;width:100%;font-weight:700}th button:hover{color:#8fc6ff}th .arrow{color:#80baff}
+td{padding:8px 7px;border-bottom:1px solid #24334a;vertical-align:middle;white-space:nowrap;font-size:12px}
 tr:hover td{background:#17263a}tr.completed td{background:#123b31!important}tr.completed:hover td{background:#18503f!important}
-.airportcell{background:#102b4a;color:#d9eaff}.seatcell{background:#10352f;color:#d9fff2;text-align:center}.pricecell{background:#382d16;color:#fff0c4;text-align:right}
-.code{font-weight:700;font-size:13px}.sub{display:block;color:#a9bdd4;font-size:11px}.money{text-align:right}.muted{color:var(--muted)}
-.routecheck{width:18px;height:18px;accent-color:#35c58a;cursor:pointer}
-footer{color:var(--muted);font-size:12px;padding:14px 2px}
-@media(max-width:700px){main{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}header{padding:18px}}
+.airportcell{background:#102b4a;color:#d9eaff;white-space:normal;min-width:145px;max-width:205px}.seatcell{background:#10352f;color:#d9fff2;text-align:center}.pricecell{background:#382d16;color:#fff0c4;text-align:right}
+.code{font-weight:800;font-size:13px}.sub{display:block;color:#b1c5dc;font-size:11px;line-height:1.35;white-space:normal}.transfer{display:block;margin-top:5px;padding-top:4px;border-top:1px dashed #57718c;color:#ffd88a;font-size:11px;white-space:normal;overflow-wrap:anywhere}.direct{display:block;margin-top:4px;color:#9bb1ca;font-size:10px}
+.routecheck{width:17px;height:17px;accent-color:#35c58a;cursor:pointer}.num{color:#a9bfd9;text-align:right;width:42px}.money{text-align:right}.center{text-align:center}
+footer{color:var(--muted);font-size:12px;padding:12px 2px}
+@media(max-width:760px){main{padding:9px}.stats{grid-template-columns:repeat(2,1fr)}header{padding:16px}.filters{gap:7px}.field{flex:1 1 145px}input[type=search]{width:100%}table{min-width:1060px}}
 </style></head><body>
-<header><h1>✈ AM4 Rota Planlayıcı</h1><p>MC-21-400 · 10 hub · Rotaları incele, koltuk/fiyat dağılımını karşılaştır ve tamamladıklarını işaretle.</p></header>
+<header><h1>✈ AM4 Rota Planlayıcı</h1><p>MC-21-400 · 10 hub · Kalkış/varış, aktarma, koltuk ve bilet fiyatlarını karşılaştır; yaptığın rotaları işaretle.</p></header>
 <main>
 <section class="stats">
 <div class="stat"><small>Toplam rota</small><strong id="total">—</strong></div>
@@ -37,40 +33,53 @@ footer{color:var(--muted);font-size:12px;padding:14px 2px}
 <div class="field"><label for="search">Rota / havalimanı / şehir ara</label><input id="search" type="search" placeholder="Örn. ISL, JFK, Istanbul..."></div>
 <div class="field"><label for="origin">Kalkış hub</label><select id="origin"><option value="">Tüm hub'lar</option></select></div>
 <div class="field"><label for="country">Varış ülkesi</label><select id="country"><option value="">Tüm ülkeler</option></select></div>
-<div class="field"><label for="status">İşaret durumu</label><select id="status"><option value="">Tüm rotalar</option><option value="done">Yaptığım rotalar</option><option value="todo">Henüz yapmadıklarım</option></select></div>
-<div class="field"><label for="sort">Sıralama</label><select id="sort"><option value="income">Günlük gelir (yüksek → düşük)</option><option value="origin">Kalkış hub</option><option value="destination">Varış havalimanı</option><option value="distance">Mesafe</option></select></div>
+<div class="field"><label for="status">Rota durumu</label><select id="status"><option value="">Tüm rotalar</option><option value="done">Yaptığım rotalar</option><option value="todo">Henüz yapmadıklarım</option></select></div>
 <button id="clear">Filtreleri temizle</button>
 </section>
-<div class="legend"><span><i class="dot airport"></i>Kalkış / varış havalimanı</span><span><i class="dot seats"></i>Koltuk sayıları (Y / J / F)</span><span><i class="dot prices"></i>Bilet fiyatları (Y / J / F)</span><span><i class="dot done"></i>İşaretlenen / yaptığım rota</span></div>
-<p class="checkhint">Bir rotayı yaptığında solundaki kutuyu işaretle. Satır yeşile döner ve işaretin bu tarayıcıda saklanır.</p>
-<div class="tablewrap"><table><thead><tr>
-<th>Yaptım</th><th>Kalkış havalimanı</th><th>Varış havalimanı</th><th>Ülke</th><th>Uçuş</th>
-<th>Y koltuk</th><th>J koltuk</th><th>F koltuk</th><th>Y fiyatı</th><th>J fiyatı</th><th>F fiyatı</th>
-<th>Uçuş süresi</th><th>Günlük kalkış</th><th>Uçuş başı gelir</th><th>Günlük gelir</th>
-</tr></thead><tbody id="rows"><tr><td colspan="15">Veriler yükleniyor…</td></tr></tbody></table></div>
-<footer>Kaynak: GitHub deposundaki MC-21-400 rota CSV dosyası. İşaretlemeler yalnızca bu tarayıcıda (localStorage) saklanır; başka cihazlara otomatik aktarılmaz.</footer>
+<div class="legend"><span><i class="dot airport"></i>Havalimanları / aktarma</span><span><i class="dot seats"></i>Koltuklar: Y / J / F</span><span><i class="dot prices"></i>Bilet fiyatları: Y / J / F</span><span><i class="dot done"></i>Yaptığım rota</span><span>↕ Sıralamak için başlığa tıkla</span></div>
+<div class="tablewrap"><table><thead><tr id="headrow"></tr></thead><tbody id="rows"><tr><td>Veriler yükleniyor…</td></tr></tbody></table></div>
+<footer>Aktarma varsa varış havalimanının altında aynı satır içinde, alta doğru gösterilir; tabloyu sağa doğru genişletmez. Başlıklara tıklayarak artan/azalan sıralama yapabilirsin. İşaretlemeler bu tarayıcıda saklanır.</footer>
 </main>
 <script>
 const CSV_URL='https://raw.githubusercontent.com/fatihay16/u-ak/main/am4-routes_ISL+9_mc214_7-8-per-day_profit.csv';
-const $=id=>document.getElementById(id);let data=[];let marked=new Set(JSON.parse(localStorage.getItem('am4_done_routes_v1')||'[]'));
+const $=id=>document.getElementById(id);let data=[];let sortKey='Income per day ($)',sortDir=-1;
+let marked=new Set();try{marked=new Set(JSON.parse(localStorage.getItem('am4_done_routes_v1')||'[]'))}catch(e){}
+const columns=[
+{label:'No',key:'#',type:'index'},{label:'Yaptım',key:'done',type:'done'},
+{label:'Kalkış havalimanı',key:'Origin IATA',type:'origin'},
+{label:'Varış havalimanı / aktarma',key:'Destination airport',type:'destination'},
+{label:'Ülke',key:'Country'},{label:'Y koltuk',key:'Seats Y',num:1},{label:'J koltuk',key:'Seats J',num:1},{label:'F koltuk',key:'Seats F',num:1},
+{label:'Y fiyatı',key:'Ticket Y ($)',num:1,money:1},{label:'J fiyatı',key:'Ticket J ($)',num:1,money:1},{label:'F fiyatı',key:'Ticket F ($)',num:1,money:1},
+{label:'Uçuş süresi',key:'Flight time (hours)',num:1},{label:'Günlük kalkış',key:'Average departures per day',num:1},
+{label:'Uçuş başı gelir',key:'Income per flight ($)',num:1,money:1},{label:'Günlük gelir',key:'Income per day ($)',num:1,money:1}
+];
 function parseCSV(s){const out=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'){row.push(v.replace(/\r$/,''));out.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v.replace(/\r$/,''));out.push(row)}const h=out.shift().map(x=>x.replace(/^\uFEFF/,''));return out.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])));}
 const n=(r,k)=>Number(String(r[k]||'0').replace(/,/g,''))||0;
 const key=r=>r['Origin IATA']+'-'+r['Destination IATA'];
-const airportNames={JFK:'John F. Kennedy International Airport',GRU:'São Paulo/Guarulhos International Airport',ICN:'Incheon International Airport',SIN:'Singapore Changi Airport',DXB:'Dubai International Airport',LAD:'Quatro de Fevereiro Airport',ISL:'Istanbul Atatürk Airport',SYD:'Sydney Kingsford Smith Airport',LAX:'Los Angeles International Airport',PSA:'Pisa International Airport'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=x=>'$'+Math.round(x).toLocaleString('en-US');
+const airportNames={JFK:'John F. Kennedy International Airport',GRU:'São Paulo/Guarulhos International Airport',ICN:'Incheon International Airport',SIN:'Singapore Changi Airport',DXB:'Dubai International Airport',LAD:'Quatro de Fevereiro Airport',ISL:'Istanbul Atatürk Airport',SYD:'Sydney Kingsford Smith Airport',LAX:'Los Angeles International Airport',PSA:'Pisa International Airport'};
 function fillSelect(id,values){const el=$(id);[...new Set(values)].sort().forEach(v=>{if(v){const o=document.createElement('option');o.value=v;o.textContent=v;el.append(o)}})}
-function render(){let rows=data.filter(r=>{const s=[$('search').value.toLowerCase(),r['Origin IATA'],r['Origin ICAO'],r['Destination IATA'],r['Destination ICAO'],r['Origin city'],r['Destination city'],r['Destination airport'],r['Country']].join(' ').toLowerCase();return(!$('search').value||s.includes($('search').value.toLowerCase()))&&(!$('origin').value||r['Origin IATA']===$('origin').value)&&(!$('country').value||r.Country===$('country').value)&&(!$('status').value||($('status').value==='done')===marked.has(key(r)))});const sort=$('sort').value;rows.sort((a,b)=>sort==='income'?n(b,'Income per day ($)')-n(a,'Income per day ($)'):sort==='origin'?a['Origin IATA'].localeCompare(b['Origin IATA']):sort==='destination'?a['Destination airport'].localeCompare(b['Destination airport']):n(a,'Direct distance (km)')-n(b,'Direct distance (km)'));
+function buildHeaders(){ $('headrow').innerHTML=columns.map(c=>'<th><button type="button" data-sort="'+esc(c.key)+'">'+esc(c.label)+' <span class="arrow">'+(sortKey===c.key?(sortDir===1?'↑':'↓'):'↕')+'</span></button></th>').join('');}
+function transferHTML(r){const code=r['Stopover IATA'];if(!code)return '<span class="direct">Aktarmasız uçuş</span>';const details=[code+(r['Stopover ICAO']?' · '+r['Stopover ICAO']:''),r['Stopover airport'],r['Stopover city'],r['Stopover country']].filter(Boolean).map(esc);return '<span class="transfer">↳ Aktarma: '+details.join('<br>')+'</span>';}
+function render(){let rows=data.filter(r=>{const q=$('search').value.toLowerCase();const s=[r['Origin IATA'],r['Origin ICAO'],r['Destination IATA'],r['Destination ICAO'],r['Origin city'],r['Destination city'],r['Destination airport'],r['Country'],r['Stopover IATA'],r['Stopover city'],r['Stopover airport']].join(' ').toLowerCase();return(!q||s.includes(q))&&(!$('origin').value||r['Origin IATA']===$('origin').value)&&(!$('country').value||r.Country===$('country').value)&&(!$('status').value||($('status').value==='done')===marked.has(key(r)))}); 
+rows.sort((a,b)=>{let av=a[sortKey],bv=b[sortKey];if(sortKey==='done'){av=marked.has(key(a))?1:0;bv=marked.has(key(b))?1:0;return(av-bv)*sortDir}if(columns.find(c=>c.key===sortKey)?.num)return(n(a,sortKey)-n(b,sortKey))*sortDir;return String(av||'').localeCompare(String(bv||''),'tr')*sortDir;});
 $('visible').textContent=rows.length.toLocaleString('tr-TR');$('marked').textContent=marked.size.toLocaleString('tr-TR');
-$('rows').innerHTML=rows.map(r=>{const k=key(r),done=marked.has(k);return '<tr class="'+(done?'completed':'')+'"><td><input class="routecheck" type="checkbox" data-key="'+k+'" '+(done?'checked':'')+' aria-label="Rotayı yaptım"></td>'+
-'<td class="airportcell"><span class="code">'+r['Origin IATA']+' · '+r['Origin ICAO']+'</span><span class="sub">'+(airportNames[r['Origin IATA']]||'Kalkış havalimanı')+'</span></td>'+
-'<td class="airportcell"><span class="code">'+r['Destination IATA']+' · '+r['Destination ICAO']+'</span><span class="sub">'+r['Destination airport']+' · '+r['Destination city']+'</span></td>'+
-'<td>'+r.Country+'</td><td>'+r['Aircraft type']+'</td>'+
-'<td class="seatcell">'+n(r,'Seats Y')+'</td><td class="seatcell">'+n(r,'Seats J')+'</td><td class="seatcell">'+n(r,'Seats F')+'</td>'+
-'<td class="pricecell">'+money(n(r,'Ticket Y ($)'))+'</td><td class="pricecell">'+money(n(r,'Ticket J ($)'))+'</td><td class="pricecell">'+money(n(r,'Ticket F ($)'))+'</td>'+
-'<td>'+r['Flight time (hh:mm)']+'</td><td>'+Number(r['Average departures per day']).toFixed(2)+'</td><td class="money">'+money(n(r,'Income per flight ($)'))+'</td><td class="money"><b>'+money(n(r,'Income per day ($)'))+'</b></td></tr>'}).join('');
-$('total').textContent=data.length.toLocaleString('tr-TR');$('best').textContent=money(Math.max(...data.map(r=>n(r,'Income per day ($)'))));}
-['search','origin','country','status','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
-$('clear').addEventListener('click',()=>{['search','origin','country','status'].forEach(id=>$(id).value='');$('sort').value='income';render()});
-$('rows').addEventListener('change',e=>{if(e.target.matches('.routecheck')){const k=e.target.dataset.key;if(e.target.checked)marked.add(k);else marked.delete(k);localStorage.setItem('am4_done_routes_v1',JSON.stringify([...marked]));render()}});
-fetch(CSV_URL).then(r=>{if(!r.ok)throw Error('CSV yüklenemedi: '+r.status);return r.text()}).then(t=>{data=parseCSV(t);fillSelect('origin',data.map(r=>r['Origin IATA']));fillSelect('country',data.map(r=>r.Country));render()}).catch(e=>{$('rows').innerHTML='<tr><td colspan="15">Veri yüklenemedi. Sayfayı yenileyin veya GitHub CSV bağlantısını kontrol edin. '+e.message+'</td></tr>'});
+$('rows').innerHTML=rows.map((r,i)=>{const k=key(r),done=marked.has(k);const cells=[
+'<td class="num">'+(i+1).toLocaleString('tr-TR')+'</td>',
+'<td class="center"><input class="routecheck" type="checkbox" data-key="'+esc(k)+'" '+(done?'checked':'')+' aria-label="Rotayı yaptım"></td>',
+'<td class="airportcell"><span class="code">'+esc(r['Origin IATA'])+' · '+esc(r['Origin ICAO'])+'</span><span class="sub">'+esc(airportNames[r['Origin IATA']]||r['Origin city']||'Kalkış havalimanı')+'</span></td>',
+'<td class="airportcell"><span class="code">'+esc(r['Destination IATA'])+' · '+esc(r['Destination ICAO'])+'</span><span class="sub">'+esc(r['Destination airport'])+' · '+esc(r['Destination city'])+'</span>'+transferHTML(r)+'</td>',
+'<td>'+esc(r.Country)+'</td>',
+'<td class="seatcell">'+n(r,'Seats Y')+'</td><td class="seatcell">'+n(r,'Seats J')+'</td><td class="seatcell">'+n(r,'Seats F')+'</td>',
+'<td class="pricecell">'+money(n(r,'Ticket Y ($)'))+'</td><td class="pricecell">'+money(n(r,'Ticket J ($)'))+'</td><td class="pricecell">'+money(n(r,'Ticket F ($)'))+'</td>',
+'<td class="center">'+esc(r['Flight time (hh:mm)'])+'</td><td class="center">'+n(r,'Average departures per day').toFixed(2)+'</td>',
+'<td class="money">'+money(n(r,'Income per flight ($)'))+'</td><td class="money"><b>'+money(n(r,'Income per day ($)'))+'</b></td>'
+];return '<tr class="'+(done?'completed':'')+'">'+cells.join('')+'</tr>'}).join('');
+$('total').textContent=data.length.toLocaleString('tr-TR');$('best').textContent=money(Math.max(0,...data.map(r=>n(r,'Income per day ($)'))));buildHeaders();}
+$('headrow').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;const k=b.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=columns.find(c=>c.key===k)?.num?-1:1;if(k==='Income per day ($)'||k==='Income per flight ($)')sortDir=-1}render();});
+['search','origin','country','status'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('clear').addEventListener('click',()=>{['search','origin','country','status'].forEach(id=>$(id).value='');sortKey='Income per day ($)';sortDir=-1;render()});
+$('rows').addEventListener('change',e=>{if(e.target.matches('.routecheck')){const k=e.target.dataset.key;if(e.target.checked)marked.add(k);else marked.delete(k);try{localStorage.setItem('am4_done_routes_v1',JSON.stringify([...marked]))}catch(err){}render()}});
+fetch(CSV_URL).then(r=>{if(!r.ok)throw Error('CSV yüklenemedi: '+r.status);return r.text()}).then(t=>{data=parseCSV(t);fillSelect('origin',data.map(r=>r['Origin IATA']));fillSelect('country',data.map(r=>r.Country));render()}).catch(e=>{$('rows').innerHTML='<tr><td colspan="15">Veri yüklenemedi: '+esc(e.message)+'. Biraz sonra yenileyin.</td></tr>'});
 </script></body></html>
