@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860404909,
+  "updatedAt": 1796860407737,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -9,6 +9,10 @@
     "SIN-POM": {
       "done": true,
       "updatedAt": 1796860403992
+    },
+    "GRU-SXM": {
+      "done": true,
+      "updatedAt": 1796860406800
     }
   }
 }
