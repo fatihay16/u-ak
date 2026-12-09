@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860471263,
+  "updatedAt": 1796860474396,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -69,6 +69,10 @@
     "GRU-SDQ": {
       "done": true,
       "updatedAt": 1796860470337
+    },
+    "DXB-ULN": {
+      "done": true,
+      "updatedAt": 1796860473479
     }
   }
 }
