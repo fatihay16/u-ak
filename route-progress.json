@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796860415910,
+  "updatedAt": 1796860419864,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -21,6 +21,10 @@
     "DXB-TNR": {
       "done": true,
       "updatedAt": 1796860414987
+    },
+    "GRU-RAI": {
+      "done": true,
+      "updatedAt": 1796860418938
     }
   }
 }
