@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796906523432,
+  "updatedAt": 1796906771968,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -101,6 +101,10 @@
     "LAD-DAM": {
       "done": true,
       "updatedAt": 1796906522715
+    },
+    "GRU-SFG": {
+      "done": true,
+      "updatedAt": 1796906770963
     }
   }
 }
