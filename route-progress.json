@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796890291967,
+  "updatedAt": 1796893745360,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -89,6 +89,10 @@
     "DXB-OSL": {
       "done": true,
       "updatedAt": 1796890291310
+    },
+    "LAD-TLV": {
+      "done": true,
+      "updatedAt": 1796893744687
     }
   }
 }
