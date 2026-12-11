@@ -21,8 +21,9 @@ tr:hover td{background:#17263a}tr.completed td{background:#123b31!important}tr.c
 footer{color:var(--muted);font-size:12px;padding:12px 2px}
 @media(max-width:760px){main{padding:9px}.stats{grid-template-columns:repeat(2,1fr)}header{padding:16px}.filters{gap:7px}.field{flex:1 1 145px}input[type=search]{width:100%}table{min-width:1060px}}
 </style></head><body>
-<header><h1>✈ AM4 Rota Planlayıcı</h1><p>MC-21-400 · 10 hub · Kalkış/varış, aktarma, koltuk ve bilet fiyatlarını karşılaştır; yaptığın rotaları işaretle.</p></header>
+<header><h1>✈ AM4 Rota Planlayıcı</h1><p id="planeSubtitle">MC-21-400 · 10 hub · Kalkış/varış, aktarma, koltuk ve bilet fiyatlarını karşılaştır; yaptığın rotaları işaretle.</p></header>
 <main>
+<section class="filters" style="margin-bottom:12px;padding:9px"><strong style="margin-right:8px">Uçak listesi:</strong><button id="planeMc" class="plane-choice active" type="button">MC-21-400</button><button id="planeA380" class="plane-choice" type="button">A380-800</button><span id="planeCount" style="color:var(--muted);margin-left:auto"></span></section>
 <section class="stats">
 <div class="stat"><small>Toplam rota</small><strong id="total">—</strong></div>
 <div class="stat"><small>İşaretlenen rota</small><strong id="marked">0</strong></div>
@@ -41,12 +42,14 @@ footer{color:var(--muted);font-size:12px;padding:12px 2px}
 <footer>Aktarma varsa varış havalimanının altında aynı satır içinde, alta doğru gösterilir; tabloyu sağa doğru genişletmez. Başlıklara tıklayarak artan/azalan sıralama yapabilirsin. GitHub bağlantısı kurulduğunda işaretlemeler tüm cihazlarla eşitlenir.</footer>
 </main>
 <script>
-const CSV_URL='https://raw.githubusercontent.com/fatihay16/u-ak/main/am4-routes_ISL+9_mc214_7-8-per-day_profit.csv';
+const CSV_URLS={mc:'https://raw.githubusercontent.com/fatihay16/u-ak/main/am4-routes_ISL+9_mc214_7-8-per-day_profit.csv',a380:'https://raw.githubusercontent.com/fatihay16/u-ak/main/am4-routes_ISL+9_a388_4-per-day_profit.csv'};
+let selectedPlane=localStorage.getItem('am4_selected_plane_v1')||'mc';
 const GH_API='https://api.github.com/repos/fatihay16/u-ak/contents/route-progress.json';
 const $=id=>document.getElementById(id);let data=[];let sortKey='Income per day ($)',sortDir=-1;
-let marked=new Set();try{marked=new Set(JSON.parse(localStorage.getItem('am4_done_routes_v1')||'[]'))}catch(e){}
-let lastSelectedRouteKey=localStorage.getItem('am4_last_route_key_v1')||'',restoredLastRoute=false;
-function rememberLastRoute(k){if(!k)return;lastSelectedRouteKey=k;try{localStorage.setItem('am4_last_route_key_v1',k)}catch(e){}} 
+function loadLocalMarks(plane){let a=[];try{a=JSON.parse(localStorage.getItem(plane==='a380'?'am4_done_routes_a380_v1':'am4_done_routes_v1')||'[]')}catch(e){}return new Set(a)}
+let marked=loadLocalMarks(selectedPlane);
+let lastSelectedRouteKey=localStorage.getItem('am4_last_route_'+selectedPlane+'_v1')||localStorage.getItem('am4_last_route_key_v1')||'',restoredLastRoute=false;
+function rememberLastRoute(k){if(!k)return;lastSelectedRouteKey=k;try{localStorage.setItem('am4_last_route_'+selectedPlane+'_v1',k)}catch(e){}} 
 function restoreLastRoutePosition(){if(restoredLastRoute)return;restoredLastRoute=true;if(!lastSelectedRouteKey)return;const wrap=document.querySelector('.tablewrap');const row=[...$('rows').querySelectorAll('tr[data-route-key]')].find(r=>r.dataset.routeKey===lastSelectedRouteKey);if(!wrap||!row)return;requestAnimationFrame(()=>{const wr=wrap.getBoundingClientRect();const rr=row.getBoundingClientRect();const rowTop=rr.top-wr.top+wrap.scrollTop;wrap.scrollTop=Math.max(0,rowTop-(wrap.clientHeight-row.offsetHeight)/2);});}
 let githubToken=localStorage.getItem('am4_github_token_v1')||'',routeState={},saveTimer=null,isSyncing=false;
 function syncLabel(message,kind=''){const el=$('syncStatus');if(el){el.textContent=message;el.className='syncstatus '+kind}}
@@ -54,7 +57,9 @@ function updateConnectButton(){const b=$('githubConnect');if(b)b.textContent=git
 function decodeB64Utf8(value){const bytes=Uint8Array.from(atob(value.replace(/\s/g,'')),c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
 function encodeB64Utf8(value){const bytes=new TextEncoder().encode(value);let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary)}
 async function readCloud(){const r=await fetch(GH_API,{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+githubToken,'X-GitHub-Api-Version':'2022-11-28'}});if(!r.ok)throw Error('GitHub okuma hatası: '+r.status);const j=await r.json();return {sha:j.sha,data:JSON.parse(decodeB64Utf8(j.content))}}
-function applyRouteState(){marked=new Set(Object.entries(routeState).filter(([k,v])=>v&&v.done).map(([k])=>k));try{localStorage.setItem('am4_done_routes_v1',JSON.stringify([...marked]))}catch(e){}if(data.length)render()}
+function planeRouteKey(r){const base=r['Origin IATA']+'-'+r['Destination IATA'];return selectedPlane==='a380'?'A380|'+base:base}
+function isCurrentPlaneKey(k){return selectedPlane==='a380'?k.startsWith('A380|'):!k.startsWith('A380|')}
+function applyRouteState(){marked=new Set(Object.entries(routeState).filter(([k,v])=>isCurrentPlaneKey(k)&&v&&v.done).map(([k])=>k));try{localStorage.setItem(selectedPlane==='a380'?'am4_done_routes_a380_v1':'am4_done_routes_v1',JSON.stringify([...marked]))}catch(e){}if(data.length)render()}
 async function syncFromCloud(migrateLocal=false){if(!githubToken||isSyncing)return;isSyncing=true;syncLabel('GitHub kayıtları alınıyor…');try{const cloud=await readCloud();const remote=cloud.data.routes||{};const merged={...remote};let migrated=false;if(migrateLocal){for(const k of marked){if(!merged[k]){merged[k]={done:true,updatedAt:Date.now()};migrated=true}}}routeState=merged;applyRouteState();updateConnectButton();syncLabel('GitHub ile eşitlendi','ok');if(migrated)queueCloudSave()}catch(e){syncLabel(e.message,'err')}finally{isSyncing=false}}
 function queueCloudSave(){if(!githubToken)return;clearTimeout(saveTimer);saveTimer=setTimeout(saveCloud,650)}
 async function saveCloud(){if(!githubToken)return;syncLabel("GitHub'a kaydediliyor…");for(let attempt=0;attempt<4;attempt++){try{const cloud=await readCloud();const merged={...(cloud.data.routes||{})};for(const [k,v] of Object.entries(routeState)){const old=merged[k];if(!old||(v.updatedAt||0)>=(old.updatedAt||0))merged[k]=v}const body={version:1,updatedAt:Date.now(),routes:merged};const r=await fetch(GH_API,{method:'PUT',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+githubToken,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:JSON.stringify({message:'Update shared AM4 route progress',content:encodeB64Utf8(JSON.stringify(body,null,2)+'\n'),sha:cloud.sha})});if(r.status===409||r.status===422){continue}if(!r.ok)throw Error('GitHub kayıt hatası: '+r.status);routeState=merged;applyRouteState();syncLabel('GitHub kaydı güncel','ok');return}catch(e){syncLabel(e.message,'err');return}}syncLabel('Eşzamanlı kayıt çakıştı. Bir kez daha işaretle.','err')}
@@ -72,7 +77,7 @@ const columns=[
 ];
 function parseCSV(s){const out=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'){row.push(v.replace(/\r$/,''));out.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v.replace(/\r$/,''));out.push(row)}const h=out.shift().map(x=>x.replace(/^\uFEFF/,''));return out.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])));}
 const n=(r,k)=>Number(String(r[k]||'0').replace(/,/g,''))||0;
-const key=r=>r['Origin IATA']+'-'+r['Destination IATA'];
+const key=r=>planeRouteKey(r);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=x=>'$'+Math.round(x).toLocaleString('en-US');
 const airportNames={JFK:'John F. Kennedy International Airport',GRU:'São Paulo/Guarulhos International Airport',ICN:'Incheon International Airport',SIN:'Singapore Changi Airport',DXB:'Dubai International Airport',LAD:'Quatro de Fevereiro Airport',ISL:'Istanbul Atatürk Airport',SYD:'Sydney Kingsford Smith Airport',LAX:'Los Angeles International Airport',PSA:'Pisa International Airport'};
@@ -99,5 +104,10 @@ $('headrow').addEventListener('click',e=>{const b=e.target.closest('button[data-
 $('clear').addEventListener('click',()=>{['search','origin','country','status'].forEach(id=>$(id).value='');sortKey='Income per day ($)';sortDir=-1;render()});
 $('rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-route-key]');if(tr)rememberLastRoute(tr.dataset.routeKey)});
 $('rows').addEventListener('change',e=>{if(!e.target.matches('.routecheck'))return;const k=e.target.dataset.key;rememberLastRoute(k);const done=e.target.checked;if(done)marked.add(k);else marked.delete(k);try{localStorage.setItem('am4_done_routes_v1',JSON.stringify([...marked]))}catch(err){}if(githubToken){routeState[k]={done,updatedAt:Date.now()};queueCloudSave()}const tr=e.target.closest('tr');if(tr)tr.classList.toggle('completed',done);$('marked').textContent=marked.size.toLocaleString('tr-TR');const status=$('status').value;if((status==='done'&&!done)||(status==='todo'&&done)){if(tr)tr.remove();$('visible').textContent=$('rows').querySelectorAll('tr').length.toLocaleString('tr-TR');$('rows').querySelectorAll('tr').forEach((row,i)=>{const no=row.querySelector('.num');if(no)no.textContent=(i+1).toLocaleString('tr-TR')})}});
-fetch(CSV_URL).then(r=>{if(!r.ok)throw Error('CSV yüklenemedi: '+r.status);return r.text()}).then(t=>{data=parseCSV(t);fillSelect('origin',data.map(r=>r['Origin IATA']));fillSelect('country',data.map(r=>r.Country));render();restoreLastRoutePosition()}).catch(e=>{$('rows').innerHTML='<tr><td colspan="15">Veri yüklenemedi: '+esc(e.message)+'. Biraz sonra yenileyin.</td></tr>'});
+function setPlaneButtons(){ $('planeMc').classList.toggle('active',selectedPlane==='mc');$('planeA380').classList.toggle('active',selectedPlane==='a380');$('planeSubtitle').textContent=(selectedPlane==='mc'?'MC-21-400 · 10 hub':'A380-800 · 10 hub')+' · Kalkış/varış, aktarma, koltuk ve bilet fiyatlarını karşılaştır; yaptığın rotaları işaretle.';}
+function loadPlane(){data=[];marked=loadLocalMarks(selectedPlane);$('origin').innerHTML='<option value="">Tüm hub\'lar</option>';$('country').innerHTML='<option value="">Tüm ülkeler</option>';$('rows').innerHTML='<tr><td>Veriler yükleniyor…</td></tr>';$('total').textContent='—';$('marked').textContent=marked.size.toLocaleString('tr-TR');$('visible').textContent='—';$('best').textContent='—';const url=CSV_URLS[selectedPlane];fetch(url).then(r=>{if(!r.ok)throw Error('CSV yüklenemedi: '+r.status);return r.text()}).then(t=>{data=parseCSV(t);fillSelect('origin',data.map(r=>r['Origin IATA']));fillSelect('country',data.map(r=>r.Country));$('planeCount').textContent=data.length.toLocaleString('tr-TR')+' rota';render();restoredLastRoute=false;lastSelectedRouteKey=localStorage.getItem('am4_last_route_'+selectedPlane+'_v1')||'';restoreLastRoutePosition()}).catch(e=>{$('rows').innerHTML='<tr><td colspan="15">Veri yüklenemedi: '+esc(e.message)+'. Biraz sonra yenileyin.</td></tr>'});}
+function switchPlane(plane){if(plane===selectedPlane)return;selectedPlane=plane;localStorage.setItem('am4_selected_plane_v1',plane);['search','origin','country','status'].forEach(id=>$(id).value='');sortKey='Income per day ($)';sortDir=-1;setPlaneButtons();loadPlane();if(githubToken)syncFromCloud(false)}
+$('planeMc').addEventListener('click',()=>switchPlane('mc'));$('planeA380').addEventListener('click',()=>switchPlane('a380'));
+const style=document.createElement('style');style.textContent='.plane-choice.active{background:#176044;border-color:#35c58a;color:#eafff5;font-weight:700}';document.head.append(style);
+setPlaneButtons();loadPlane();
 </script></body></html>
