@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1796906771968,
+  "updatedAt": 1796978239037,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -105,6 +105,22 @@
     "GRU-SFG": {
       "done": true,
       "updatedAt": 1796906770963
+    },
+    "GRU-BJL": {
+      "done": true,
+      "updatedAt": 1796978235199
+    },
+    "GRU-EIS": {
+      "done": true,
+      "updatedAt": 1796978235590
+    },
+    "LAX-SDQ": {
+      "done": true,
+      "updatedAt": 1796978236495
+    },
+    "LAD-ALG": {
+      "done": true,
+      "updatedAt": 1796978237598
     }
   }
 }
