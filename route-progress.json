@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797102692726,
+  "updatedAt": 1797314569579,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -127,8 +127,8 @@
       "updatedAt": 1797102691295
     },
     "A380|GRU-LUX": {
-      "done": false,
-      "updatedAt": 1796978310903
+      "done": true,
+      "updatedAt": 1797314564057
     },
     "A380|GRU-LGW": {
       "done": false,
