@@ -4,7 +4,7 @@
 
 Sub Main
     Dim bd, tur, mahalle, ada, parsel, olcek, payda
-    Dim p, p1, p2, p3, p4, tabaka
+    Dim p, p1, p2, p3, p4, tabaka, ln
     Dim genislik, yukseklik, yaziBoy, kenar, x, y
     Dim baslik, govde1, govde2, govde3, govde4, govde5
 
@@ -56,10 +56,18 @@ Sub Main
         Set p3 = .NewC(x + genislik, y + yukseklik, 0)
         Set p4 = .NewC(x, y + yukseklik, 0)
 
-        .AddObject .MakeLine(p1, p2, 0, 0, 0)
-        .AddObject .MakeLine(p2, p3, 0, 0, 0)
-        .AddObject .MakeLine(p3, p4, 0, 0, 0)
-        .AddObject .MakeLine(p4, p1, 0, 0, 0)
+        Set ln = .MakeLine(p1, p2, 0, 0, 0)
+        ln.tabaka = tabaka
+        .AddObject ln
+        Set ln = .MakeLine(p2, p3, 0, 0, 0)
+        ln.tabaka = tabaka
+        .AddObject ln
+        Set ln = .MakeLine(p3, p4, 0, 0, 0)
+        ln.tabaka = tabaka
+        .AddObject ln
+        Set ln = .MakeLine(p4, p1, 0, 0, 0)
+        ln.tabaka = tabaka
+        .AddObject ln
 
         baslik = UCase(mahalle) & " " & ada & " ADA " & parsel & " PARSEL"
         .AddObject .MakeText(.NewC(x + kenar, y + yukseklik - (5 * payda / 1000), 0), baslik, 0, 0, yaziBoy, 0, "L", tabaka)
@@ -87,6 +95,7 @@ Sub Main
         End If
 
         MsgBox "Sablon yerlestirildi. Olcek: 1/" & payda & vbCrLf & "Tabaka: KYA_SABLON"
+        Set ln = Nothing
         Set p1 = Nothing
         Set p2 = Nothing
         Set p3 = Nothing
