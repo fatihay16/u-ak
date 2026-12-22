@@ -1,0 +1,97 @@
+' Netcad 8.5.x - KYA sablon yerlestirme prototipi
+' Olusturulan cerceve ve metinler duzenlenebilir Netcad objeleridir.
+' Ilk denemeyi bos/yeni bir projede yapin.
+
+Sub Main
+    Dim bd, tur, mahalle, ada, parsel, olcek, payda
+    Dim p, p1, p2, p3, p4, tabaka
+    Dim genislik, yukseklik, yaziBoy, kenar, x, y
+    Dim baslik, govde1, govde2, govde3, govde4, govde5
+
+    With Netcad
+        Set bd = .NewBDialog("KYA Sablon Yerlestir")
+        bd.GetRadio "tur", "Sablon turu:", "KYA ICI|KYA DISI", 0
+        bd.GetString "mahalle", "Mahalle:", "", 40
+        bd.GetString "ada", "Ada:", "", 20
+        bd.GetString "parsel", "Parsel:", "", 20
+        bd.GetCombo "olcek", "Cizim olcegi:", "500|1000|2000|5000", 0
+
+        If Not bd.ShowModal Then
+            Exit Sub
+        End If
+
+        tur = bd.ValueByName("tur")
+        mahalle = Trim(bd.ValueByName("mahalle"))
+        ada = Trim(bd.ValueByName("ada"))
+        parsel = Trim(bd.ValueByName("parsel"))
+        olcek = bd.ValueByName("olcek")
+
+        Select Case CStr(olcek)
+            Case "0": payda = 500
+            Case "1": payda = 1000
+            Case "2": payda = 2000
+            Case "3": payda = 5000
+            Case Else: payda = 500
+        End Select
+
+        ' Kagit olcusu bazli degerler: model birimine donusturulur.
+        ' 1/1000 olcekte 1/500'e gore cerceve ve yazi 2 kat buyur.
+        genislik = 70 * payda / 1000
+        yukseklik = 100 * payda / 1000
+        yaziBoy = 1.8 * payda / 1000
+        kenar = 3 * payda / 1000
+
+        Set p = .NewC(0, 0, 0)
+        If Not .SelectPoint("Sablonun sol alt kosesini tiklayin. ESC ile iptal.", p, 4) Then
+            Set p = Nothing
+            Exit Sub
+        End If
+
+        x = p.x
+        y = p.y
+        tabaka = .CreateLayer("KYA_SABLON", 2)
+
+        Set p1 = .NewC(x, y, 0)
+        Set p2 = .NewC(x + genislik, y, 0)
+        Set p3 = .NewC(x + genislik, y + yukseklik, 0)
+        Set p4 = .NewC(x, y + yukseklik, 0)
+
+        .AddObject .MakeLine(p1, p2, 0, 0, 0)
+        .AddObject .MakeLine(p2, p3, 0, 0, 0)
+        .AddObject .MakeLine(p3, p4, 0, 0, 0)
+        .AddObject .MakeLine(p4, p1, 0, 0, 0)
+
+        baslik = UCase(mahalle) & " " & ada & " ADA " & parsel & " PARSEL"
+        .AddObject .MakeText(.NewC(x + kenar, y + yukseklik - (5 * payda / 1000), 0), baslik, 0, 0, yaziBoy, 0, "L", tabaka)
+
+        If tur = 0 Then
+            govde1 = "Kirsal Yerlesme Alan Sinirlari icinde kalmaktadir."
+            govde2 = "Parselin onayli kadastro paftasinda kamuya ait bir yola cephe saglamasi sartiyla;"
+            govde3 = "1/100.000 olcekli BURSA CEVRE DUZENI PLANI hukumleri ve ilgili plan notlari"
+            govde4 = "dogrultusunda uygulama yapilmasi gerekmektedir."
+            govde5 = ""
+        Else
+            govde1 = "Kirsal Yerlesme Alan Sinirlari disinda kalmaktadir."
+            govde2 = "Parselin onayli kadastro paftasinda kamuya ait bir yola cephe saglamasi sartiyla;"
+            govde3 = "Bursa 2020 Yili 1/100.000 olcekli Cevre Duzeni Plani hukumleri ve"
+            govde4 = "Plansiz Alanlar Imar Yonetmeligi hukumleri dogrultusunda"
+            govde5 = "uygulama yapilmasi gerekmektedir."
+        End If
+
+        .AddObject .MakeText(.NewC(x + kenar, y + kenar + 8 * payda / 1000, 0), govde1, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        .AddObject .MakeText(.NewC(x + kenar, y + kenar + 6 * payda / 1000, 0), govde2, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        .AddObject .MakeText(.NewC(x + kenar, y + kenar + 4 * payda / 1000, 0), govde3, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        .AddObject .MakeText(.NewC(x + kenar, y + kenar + 2 * payda / 1000, 0), govde4, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        If govde5 <> "" Then
+            .AddObject .MakeText(.NewC(x + kenar, y + kenar, 0), govde5, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        End If
+
+        MsgBox "Sablon yerlestirildi. Olcek: 1/" & payda & vbCrLf & "Tabaka: KYA_SABLON"
+        Set p1 = Nothing
+        Set p2 = Nothing
+        Set p3 = Nothing
+        Set p4 = Nothing
+        Set p = Nothing
+        Set bd = Nothing
+    End With
+End Sub
