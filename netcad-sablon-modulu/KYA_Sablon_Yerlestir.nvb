@@ -1,11 +1,11 @@
 ' Netcad 8.5.x - KYA sablon yerlestirme
-' Nesneler olusturulduktan sonra acikca KYA_SABLON tabakasina atanir.
+' Onizleme metni IIf kullanmadan olusturulur (NVB tur uyumsuzlugu duzeltmesi).
 
 Sub Main
     Dim bd, tur, mahalle, ada, parsel, olcek, payda
     Dim p, p1, p2, p3, p4, tabaka, o
     Dim genislik, yukseklik, yaziBoy, kenar, x, y
-    Dim baslik, govde1, govde2, govde3, govde4, govde5
+    Dim baslik, govde1, govde2, govde3, govde4, govde5, onizleme
     Dim eklenen
 
     With Netcad
@@ -51,7 +51,12 @@ Sub Main
         End If
 
         baslik = UCase(mahalle) & " " & ada & " ADA " & parsel & " PARSEL"
-        MsgBox "Onizleme:" & vbCrLf & baslik & vbCrLf & govde1 & vbCrLf & govde2 & vbCrLf & govde3 & vbCrLf & govde4 & IIf(govde5 = "", "", vbCrLf & govde5) & vbCrLf & vbCrLf & "Sablonun merkezini tiklayin.", 64, "KYA Sablon Onizleme"
+        onizleme = "Onizleme:" & vbCrLf & baslik & vbCrLf & govde1 & vbCrLf & govde2 & vbCrLf & govde3 & vbCrLf & govde4
+        If govde5 <> "" Then
+            onizleme = onizleme & vbCrLf & govde5
+        End If
+        onizleme = onizleme & vbCrLf & vbCrLf & "Sablonun merkezini tiklayin."
+        MsgBox onizleme, 64, "KYA Sablon Onizleme"
 
         Set p = .NewC(0, 0, 0)
         If Not .SelectPoint("Sablonun MERKEZINI tiklayin. ESC ile iptal.", p, 4) Then
@@ -91,33 +96,33 @@ Sub Main
         .AddObject o
         eklenen = eklenen + 1
 
-        Set o = .MakeText(.NewC(x + kenar, y + yukseklik - (5 * payda / 1000), 0), baslik, 0, 0, yaziBoy, 0, "L", tabaka)
+        Set o = .MakeText(.NewC(x + kenar, y + yukseklik - (5 * payda / 1000), 0), baslik, 0, 0, yaziBoy, 0, 0, tabaka)
         o.tabaka = tabaka
         .AddObject o
         eklenen = eklenen + 1
 
-        Set o = .MakeText(.NewC(x + kenar, y + kenar + 8 * payda / 1000, 0), govde1, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        Set o = .MakeText(.NewC(x + kenar, y + kenar + 8 * payda / 1000, 0), govde1, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
         o.tabaka = tabaka
         .AddObject o
         eklenen = eklenen + 1
 
-        Set o = .MakeText(.NewC(x + kenar, y + kenar + 6 * payda / 1000, 0), govde2, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        Set o = .MakeText(.NewC(x + kenar, y + kenar + 6 * payda / 1000, 0), govde2, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
         o.tabaka = tabaka
         .AddObject o
         eklenen = eklenen + 1
 
-        Set o = .MakeText(.NewC(x + kenar, y + kenar + 4 * payda / 1000, 0), govde3, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        Set o = .MakeText(.NewC(x + kenar, y + kenar + 4 * payda / 1000, 0), govde3, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
         o.tabaka = tabaka
         .AddObject o
         eklenen = eklenen + 1
 
-        Set o = .MakeText(.NewC(x + kenar, y + kenar + 2 * payda / 1000, 0), govde4, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        Set o = .MakeText(.NewC(x + kenar, y + kenar + 2 * payda / 1000, 0), govde4, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
         o.tabaka = tabaka
         .AddObject o
         eklenen = eklenen + 1
 
         If govde5 <> "" Then
-            Set o = .MakeText(.NewC(x + kenar, y + kenar, 0), govde5, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+            Set o = .MakeText(.NewC(x + kenar, y + kenar, 0), govde5, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
             o.tabaka = tabaka
             .AddObject o
             eklenen = eklenen + 1
