@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797784070144,
+  "updatedAt": 1797959499321,
   "routes": {
     "JFK-IOM": {
       "done": true,
@@ -141,6 +141,10 @@
     "A380|LAX-MUC": {
       "done": true,
       "updatedAt": 1797784068731
+    },
+    "A380|ICN-MRU": {
+      "done": true,
+      "updatedAt": 1797959497875
     }
   }
 }
