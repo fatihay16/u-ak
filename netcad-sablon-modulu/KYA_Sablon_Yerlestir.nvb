@@ -1,11 +1,12 @@
 ' Netcad 8.5.x - KYA sablon yerlestirme
-' Cerceve ve yazilar ayri, duzenlenebilir Netcad objeleridir.
+' Nesneler olusturulduktan sonra acikca KYA_SABLON tabakasina atanir.
 
 Sub Main
     Dim bd, tur, mahalle, ada, parsel, olcek, payda
-    Dim p, p1, p2, p3, p4, tabaka, o, yazi
+    Dim p, p1, p2, p3, p4, tabaka, o
     Dim genislik, yukseklik, yaziBoy, kenar, x, y
     Dim baslik, govde1, govde2, govde3, govde4, govde5
+    Dim eklenen
 
     With Netcad
         Set bd = .NewBDialog("KYA Sablon Yerlestir")
@@ -14,7 +15,6 @@ Sub Main
         bd.GetString "ada", "Ada:", "", 20
         bd.GetString "parsel", "Parsel:", "", 20
         bd.GetCombo "olcek", "Cizim olcegi:", "500|1000|2000|5000", 0
-
         If Not bd.ShowModal Then Exit Sub
 
         tur = bd.ValueByName("tur")
@@ -31,7 +31,6 @@ Sub Main
             Case Else: payda = 500
         End Select
 
-        ' Kagit olcusu esasli model boyutlari.
         genislik = 70 * payda / 1000
         yukseklik = 100 * payda / 1000
         yaziBoy = 1.8 * payda / 1000
@@ -52,8 +51,7 @@ Sub Main
         End If
 
         baslik = UCase(mahalle) & " " & ada & " ADA " & parsel & " PARSEL"
-
-        MsgBox "Onizleme bilgisi:" & vbCrLf & baslik & vbCrLf & govde1 & vbCrLf & govde2 & vbCrLf & govde3 & vbCrLf & govde4 & IIf(govde5 = "", "", vbCrLf & govde5) & vbCrLf & vbCrLf & "Yerlesim icin cizim ekraninda SABLON MERKEZINI tiklayin.", 64, "KYA Sablon Onizleme"
+        MsgBox "Onizleme:" & vbCrLf & baslik & vbCrLf & govde1 & vbCrLf & govde2 & vbCrLf & govde3 & vbCrLf & govde4 & IIf(govde5 = "", "", vbCrLf & govde5) & vbCrLf & vbCrLf & "Sablonun merkezini tiklayin.", 64, "KYA Sablon Onizleme"
 
         Set p = .NewC(0, 0, 0)
         If Not .SelectPoint("Sablonun MERKEZINI tiklayin. ESC ile iptal.", p, 4) Then
@@ -61,42 +59,72 @@ Sub Main
             Exit Sub
         End If
 
-        ' Tiklanan nokta sablonun merkezi olacak.
         x = p.x - genislik / 2
         y = p.y - yukseklik / 2
+
         tabaka = .CreateLayer("KYA_SABLON", 2)
+        NCLayerManager.CurrentLayer = tabaka
 
         Set p1 = .NewC(x, y, 0)
         Set p2 = .NewC(x + genislik, y, 0)
         Set p3 = .NewC(x + genislik, y + yukseklik, 0)
         Set p4 = .NewC(x, y + yukseklik, 0)
+        eklenen = 0
 
         Set o = .MakeLine(p1, p2, 0, 0, 0)
+        o.tabaka = tabaka
         .AddObject o
+        eklenen = eklenen + 1
+
         Set o = .MakeLine(p2, p3, 0, 0, 0)
+        o.tabaka = tabaka
         .AddObject o
+        eklenen = eklenen + 1
+
         Set o = .MakeLine(p3, p4, 0, 0, 0)
+        o.tabaka = tabaka
         .AddObject o
+        eklenen = eklenen + 1
+
         Set o = .MakeLine(p4, p1, 0, 0, 0)
+        o.tabaka = tabaka
         .AddObject o
+        eklenen = eklenen + 1
 
-        Set o = .MakeText(.NewC(x + kenar, y + yukseklik - (5 * payda / 1000), 0), baslik, 0, 0, yaziBoy, 0, 0, tabaka)
+        Set o = .MakeText(.NewC(x + kenar, y + yukseklik - (5 * payda / 1000), 0), baslik, 0, 0, yaziBoy, 0, "L", tabaka)
+        o.tabaka = tabaka
         .AddObject o
+        eklenen = eklenen + 1
 
-        Set o = .MakeText(.NewC(x + kenar, y + kenar + 8 * payda / 1000, 0), govde1, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
+        Set o = .MakeText(.NewC(x + kenar, y + kenar + 8 * payda / 1000, 0), govde1, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        o.tabaka = tabaka
         .AddObject o
-        Set o = .MakeText(.NewC(x + kenar, y + kenar + 6 * payda / 1000, 0), govde2, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
+        eklenen = eklenen + 1
+
+        Set o = .MakeText(.NewC(x + kenar, y + kenar + 6 * payda / 1000, 0), govde2, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        o.tabaka = tabaka
         .AddObject o
-        Set o = .MakeText(.NewC(x + kenar, y + kenar + 4 * payda / 1000, 0), govde3, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
+        eklenen = eklenen + 1
+
+        Set o = .MakeText(.NewC(x + kenar, y + kenar + 4 * payda / 1000, 0), govde3, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        o.tabaka = tabaka
         .AddObject o
-        Set o = .MakeText(.NewC(x + kenar, y + kenar + 2 * payda / 1000, 0), govde4, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
+        eklenen = eklenen + 1
+
+        Set o = .MakeText(.NewC(x + kenar, y + kenar + 2 * payda / 1000, 0), govde4, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+        o.tabaka = tabaka
         .AddObject o
+        eklenen = eklenen + 1
+
         If govde5 <> "" Then
-            Set o = .MakeText(.NewC(x + kenar, y + kenar, 0), govde5, 0, 0, yaziBoy * 0.72, 0, 0, tabaka)
+            Set o = .MakeText(.NewC(x + kenar, y + kenar, 0), govde5, 0, 0, yaziBoy * 0.72, 0, "L", tabaka)
+            o.tabaka = tabaka
             .AddObject o
+            eklenen = eklenen + 1
         End If
 
+        .NetcadCommand "REGEN"
         .Redraw
-        MsgBox "Sablon yerlestirildi. Tikladiginiz nokta sablonun merkezidir.", 64, "Tamam"
+        MsgBox "Islem tamamlandi. Eklenen obje sayisi: " & eklenen & vbCrLf & "Tabaka: KYA_SABLON", 64, "KYA Sablon"
     End With
 End Sub
